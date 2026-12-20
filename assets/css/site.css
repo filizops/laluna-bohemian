@@ -673,13 +673,9 @@ body,.paper,.family,.praise,.compare tbody th{background-image:var(--grain)}
 
 /* ---------- Bohemian details ---------- */
 
-/* 1. Engraved frangipani sprigs in the corners of a few light sections (frangipani, the flower of Bali and of Grenada; own drawing, same brown as the statue) */
+
 .intro,.section.paper,.compare-sec{position:relative;overflow-x:clip}
 .intro>*,.section.paper>*,.compare-sec>*{position:relative;z-index:1}
-.intro::after,.section.paper::after,.compare-sec::after{content:"";position:absolute;z-index:0;pointer-events:none;background:url(../img/frangipani.svg) no-repeat center/contain;opacity:.42;width:clamp(150px,19vw,280px);aspect-ratio:300/520;right:-2vw;bottom:-30px}
-.section.paper::after{right:auto;left:-3vw;transform:scaleX(-1)}
-.compare-sec::after{right:-4vw;bottom:auto;top:40px;transform:rotate(8deg)}
-@media (max-width:860px){.intro::after,.section.paper::after,.compare-sec::after{width:120px;opacity:.28}}
 
 /* 3. Big quotation marks on pull quotes */
 .family blockquote{position:relative;padding-top:34px}
@@ -716,14 +712,10 @@ body,.paper,.family,.praise,.compare tbody th{background-image:var(--grain)}
 .praise-dots button[aria-current="true"]::before{width:14px;height:14px;background:none;border:1.5px solid currentColor;opacity:1;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 9px currentColor}
 .praise-dots button:focus-visible{outline:2px solid var(--hover);outline-offset:1px;border-radius:50%}
 
-/* Bohemian: engraved sprigs on both sides, clay eyebrow */
+/* Bohemian: clay eyebrow */
 .praise{position:relative;overflow-x:clip}
 .praise>*{position:relative;z-index:1}
 .praise .eyebrow{color:var(--clay)}
-.praise::before,.praise::after{content:"";position:absolute;z-index:0;pointer-events:none;top:50%;width:clamp(120px,15vw,230px);aspect-ratio:300/520;background:url(../img/frangipani.svg) no-repeat center/contain;opacity:.5}
-.praise::before{left:-3vw;transform:translateY(-50%) scaleX(-1) rotate(-6deg)}
-.praise::after{right:-3vw;transform:translateY(-50%) rotate(6deg)}
-@media (max-width:860px){.praise::before,.praise::after{display:none}}
 .praise-slide figcaption{color:var(--clay);opacity:1}
 
 /* Room pages and booking */
