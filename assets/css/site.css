@@ -681,9 +681,6 @@ body,.paper,.family,.compare tbody th{background-image:var(--grain)}
 .compare-sec::after{right:-4vw;bottom:auto;top:40px;transform:rotate(8deg)}
 @media (max-width:860px){.intro::after,.section.paper::after,.compare-sec::after{width:120px;opacity:.28}}
 
-/* 2. A row of little statues standing above the footer columns, tinted sand */
-.site-foot::before{content:"";grid-column:1/-1;height:112px;margin-bottom:8px;background:var(--sand);opacity:.7;-webkit-mask:url(../img/carved-statue.png) repeat-x left bottom/auto 100%;mask:url(../img/carved-statue.png) repeat-x left bottom/auto 100%;-webkit-mask-repeat:space;mask-repeat:space}
-
 /* 3. Big quotation marks on pull quotes */
 .family blockquote{position:relative;padding-top:34px}
 .family blockquote::before{content:"\201C";position:absolute;left:18px;top:-6px;font-family:var(--serif);font-style:normal;font-size:76px;line-height:1;color:var(--sand)}
