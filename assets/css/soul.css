@@ -5,10 +5,10 @@
      soul-colors     1. title accents + solid colour bands
      soul-carousel   2. photo carousels
      soul-tour       3. virtual tour entrance card
-     soul-details    4. detail photos between sections + Bernardo's quote
+     soul-details    4. detail photos between sections
    Add ?soul=off to any address to preview the site without them.
    ========================================================================== */
-.cx,.soul-tourcard,.soul-detail,.soul-quote{display:none}
+.cx,.soul-tourcard,.soul-detail{display:none}
 
 /* ---------- 1. colours ---------- */
 .soul-colors h1,.soul-colors h2{color:var(--ink)}
@@ -74,7 +74,3 @@
 .soul-detail .row{max-width:1170px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vw,18px)}
 .soul-detail img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0}
 .soul-detail figcaption{margin-top:10px;font:italic 400 16px/1.3 var(--serif);color:var(--ink);opacity:.8}
-.soul-details .soul-quote{display:block;text-align:center;padding:clamp(56px,8vw,120px) var(--gutter)}
-.soul-quote blockquote{max-width:900px;margin:0 auto;border:0;padding:0}
-.soul-quote p{font:400 clamp(28px,3.8vw,52px)/1.18 var(--serif);color:var(--ink);text-wrap:balance}
-.soul-quote cite{display:block;margin-top:22px;font:italic 400 clamp(17px,1.6vw,21px)/1.3 var(--serif);color:var(--clay)}

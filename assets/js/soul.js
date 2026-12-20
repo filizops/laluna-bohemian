@@ -22,8 +22,15 @@
         var im=s.querySelector('img');if(im){im.draggable=false;if(i>2)im.loading='lazy'}
       });
       function step(){return slides.length>1?slides[1].offsetLeft-slides[0].offsetLeft:track.clientWidth}
-      function go(i){i=Math.max(0,Math.min(total-1,i));want=i;clearTimeout(wt);wt=setTimeout(function(){want=null},700);
-        track.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:rm?'auto':'smooth'})}
+      var anim=0;
+      function stop(){if(anim){cancelAnimationFrame(anim);anim=0;track.style.scrollSnapType=''}}
+      function go(i){i=Math.max(0,Math.min(total-1,i));want=i;clearTimeout(wt);wt=setTimeout(function(){want=null},900);
+        var to=i*step(),from=track.scrollLeft;stop();
+        if(rm||Math.abs(to-from)<2){track.scrollLeft=to;return}
+        track.style.scrollSnapType='none';var t0=performance.now(),dur=520;
+        (function tick(t){var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);track.scrollLeft=from+(to-from)*e;
+          if(k<1){anim=requestAnimationFrame(tick)}else{anim=0;track.style.scrollSnapType='';track.scrollLeft=to}})(t0)}
+      ['touchstart','wheel','pointerdown'].forEach(function(ev){track.addEventListener(ev,stop,{passive:true})});
       function base(){return want===null?cur:want}
       function update(){raf=0;var max=track.scrollWidth-track.clientWidth,i=Math.round(track.scrollLeft/step());
         if(track.scrollLeft>=max-2)i=total-1;i=Math.max(0,Math.min(total-1,i));
@@ -31,10 +38,10 @@
           if(live){var t=slides[i].querySelector('b');live.textContent=(t?t.textContent+', ':'')+(i+1)+' of '+total}}
         if(prev)prev.setAttribute('aria-disabled',i===0);if(next)next.setAttribute('aria-disabled',i===total-1)}
       track.addEventListener('scroll',function(){if(want!==null){clearTimeout(wt);wt=setTimeout(function(){want=null},150)}if(!raf)raf=requestAnimationFrame(update)},{passive:true});
-      window.addEventListener('resize',function(){go(Math.max(cur,0))});
+      window.addEventListener('resize',function(){stop();track.scrollLeft=Math.max(cur,0)*step()});
       if(prev)prev.addEventListener('click',function(){go(base()-1)});
       if(next)next.addEventListener('click',function(){go(base()+1)});
-      track.addEventListener('keydown',function(e){var k=e.key;
+      root.addEventListener('keydown',function(e){var k=e.key;if(e.target.closest&&e.target.closest('a'))return;
         if(k==='ArrowRight'){e.preventDefault();go(base()+1)}else if(k==='ArrowLeft'){e.preventDefault();go(base()-1)}
         else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(total-1)}});
       var down=false,sx=0,sl=0,moved=false;
