@@ -314,3 +314,19 @@
     if (!card.hidden && !card.contains(e.target) && !e.target.closest('[data-place]')) close();
   });
 })();
+
+/* ---------- room comparison: choose which cottages to show side by side ---------- */
+(() => {
+  const table = document.querySelector('table.compare');
+  if (!table) return;
+  const boxes = [...document.querySelectorAll('.compare-pick input')];
+  const live = document.getElementById('compare-live');
+  const apply = () => {
+    const on = boxes.filter(b => b.checked).map(b => b.dataset.col);
+    document.querySelectorAll('table.compare [data-col], .compare-cards [data-col]').forEach(c => { c.hidden = !on.includes(c.dataset.col); });
+    boxes.forEach(b => { b.disabled = b.checked && on.length <= 2; });
+    if (live) live.textContent = on.length + ' / ' + boxes.length;
+  };
+  boxes.forEach(b => b.addEventListener('change', apply));
+  apply();
+})();
