@@ -1,5 +1,8 @@
 # Laluna — bohemian design concept
 
-A bohemian variant of the redesign concept for Laluna Boutique Hotel & Villas, Grenada: warm paper tones, clay and sand lettering, small-caps eyebrows and an engraved statue. Same structure, photos (kept square) and copy as the main concept (filizops/laluna-concept), on which it is based. Static HTML, CSS and JavaScript.
+A bohemian variant of the redesign concept for Laluna Boutique Hotel & Villas, Grenada. Static HTML, CSS and JavaScript; photos and copy from the current laluna.com.
+
+- The site at the root of this repository is **version 2** (the current one).
+- The earlier version is kept, unchanged, in the `v1/` folder (open it at `/v1/`), so it is always possible to go back.
 
 This is a design proposal, not the live hotel website.
