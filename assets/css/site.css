@@ -936,3 +936,6 @@ body.inner:not(.jade) .section{padding-block:clamp(56px,7vw,100px)}
 
 /* touch targets on phones */
 @media (max-width:700px){.site-head .book{padding-block:11px;min-height:40px}.contact-grid a,.contact-grid address a{display:inline-block;padding:8px 0}}
+
+/* section bar: warm paper, not cool blue */
+.subnav{background:rgba(250,245,234,.94);border-bottom-color:rgba(155,71,36,.18)}
