@@ -966,7 +966,7 @@ body.inner:not(.jade) .section{padding-block:clamp(56px,7vw,100px)}
 /* compare: the price note once, under whichever view is showing; footer without an empty blue band */
 @media (min-width:821px){.compare-cards + .only-cards{display:none}}
 .reserve.foot-only{padding-top:0}
-body:not(.jade) .section[data-theme="light"].praise{padding-top:clamp(64px,8vw,110px)}
+#press.praise{padding-top:clamp(64px,8vw,110px)}
 /* two cards on the last row: the first one takes two columns, same height as its neighbour */
 @media (min-width:901px){
   .pcards.three>.pcard:nth-last-child(2):nth-child(3n+1){grid-column:span 2}
