@@ -656,6 +656,7 @@ body{font-weight:300}
 .pill:not(.fill){border-color:var(--clay);color:var(--clay)}
 .pill:not(.fill):hover{background:var(--clay);color:var(--paper)}
 .family .copy p:first-of-type::first-letter{font-family:var(--serif);font-size:3.4em;line-height:.8;float:left;padding:6px 10px 0 0;color:var(--clay)}
+.soul-colors .family.soul-solid .copy p:first-of-type::first-letter{color:var(--sand)}
 .press-main cite,.press-list span,.moment .when{color:var(--sand);opacity:1;font-weight:400}
 .section.dark .press-main blockquote{color:var(--moon)}
 
@@ -668,8 +669,8 @@ body{font-weight:300}
 :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
 body,.paper,.family,.praise,.compare tbody th{background-image:var(--grain)}
 
-/* The sunset slide has a sand background: its label must not be sand too */
-.moment[data-bg="#E7B46A"] .when{color:var(--clay)}
+/* Time-of-day labels: sand only reads on the night colours, terracotta on the light ones */
+.day[data-theme="light"] .moment .when{color:var(--clay)}
 
 /* ---------- Bohemian details ---------- */
 
